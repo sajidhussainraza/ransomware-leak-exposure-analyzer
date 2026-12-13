@@ -1,0 +1,29 @@
+{
+  "organization": "Example Organisation (synthetic)",
+  "assets": [
+    {
+      "id": "patient-records-export",
+      "exposure": "internet",
+      "data_classification": "regulated",
+      "records": 250000,
+      "encryption_at_rest": false,
+      "access_logging": false,
+      "dlp_monitored": false,
+      "retention_days": null,
+      "owner": null,
+      "last_reviewed_days_ago": null
+    },
+    {
+      "id": "payroll-share",
+      "exposure": "partner",
+      "data_classification": "regulated",
+      "records": 30000,
+      "encryption_at_rest": false,
+      "access_logging": false,
+      "dlp_monitored": false,
+      "retention_days": 3650,
+      "owner": null,
+      "last_reviewed_days_ago": 900
+    }
+  ]
+}

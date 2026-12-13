@@ -1,0 +1,23 @@
+{
+  "tool": "ransomware-leak-exposure-analyzer",
+  "version": "1.0.0",
+  "title": "Ransomware Leak Exposure Analyzer",
+  "organization": "Example Organisation (synthetic)",
+  "score": 80.2,
+  "grade": "B",
+  "verdict": "GUARDED",
+  "item_count": 2,
+  "details": [
+    {
+      "id": "public-website",
+      "score": 97.6,
+      "label": "internet/public"
+    },
+    {
+      "id": "hr-archive",
+      "score": 75.8,
+      "label": "internal/confidential"
+    }
+  ],
+  "findings": []
+}

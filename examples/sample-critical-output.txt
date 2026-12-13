@@ -1,0 +1,52 @@
+Ransomware Leak Exposure Analyzer
+=================================
+Organization: Example Organisation (synthetic)
+Score: 7.6/100  Grade: F  Verdict: CRITICAL
+Items assessed: 2  Findings: 13
+
+Item scores:
+  - patient-records-export: 5.2/100 (internet/regulated)
+  - payroll-share: 17.0/100 (partner/regulated)
+
+Findings (most severe first):
+[CRITICAL] patient-records-export: regulated data sits on an internet-facing asset
+  This is prime double-extortion material: reachable, valuable, and publishable.
+  Fix: Move the data behind authentication and network controls, or remove it from this asset entirely.
+[HIGH] patient-records-export: No access logging on sensitive data
+  Bulk reads before encryption would be invisible, so a leak could not be scoped or disproved.
+  Fix: Log every read/export to a SIEM and alert on bulk access.
+[HIGH] patient-records-export: Sensitive data reachable externally with no DLP monitoring
+  Exfiltration to an attacker staging point has no tripwire on this path.
+  Fix: Put DLP/egress monitoring on this path and alert on large outbound transfers.
+[HIGH] patient-records-export: regulated data is not encrypted at rest
+  Stolen storage or snapshots are immediately readable leak material.
+  Fix: Enable encryption at rest with keys held outside this asset.
+[HIGH] payroll-share: No access logging on sensitive data
+  Bulk reads before encryption would be invisible, so a leak could not be scoped or disproved.
+  Fix: Log every read/export to a SIEM and alert on bulk access.
+[HIGH] payroll-share: Sensitive data reachable externally with no DLP monitoring
+  Exfiltration to an attacker staging point has no tripwire on this path.
+  Fix: Put DLP/egress monitoring on this path and alert on large outbound transfers.
+[HIGH] payroll-share: regulated data is not encrypted at rest
+  Stolen storage or snapshots are immediately readable leak material.
+  Fix: Enable encryption at rest with keys held outside this asset.
+[MEDIUM] patient-records-export: No accountable owner
+  Unowned exposure is never reviewed, patched or removed.
+  Fix: Assign a named owner responsible for this asset and its data.
+[MEDIUM] patient-records-export: No retention limit declared
+  Data kept forever is data available to leak forever.
+  Fix: Set a retention limit and delete or archive beyond it.
+[MEDIUM] payroll-share: Sensitive data retained 3650 days
+  Long retention multiplies the records a single leak can publish.
+  Fix: Shorten retention to the legal/business minimum and purge the backlog.
+[MEDIUM] payroll-share: No accountable owner
+  Unowned exposure is never reviewed, patched or removed.
+  Fix: Assign a named owner responsible for this asset and its data.
+[LOW] patient-records-export: Exposure not reviewed in over 180 days
+  Stale inventory entries hide new data and new reachability.
+  Fix: Review this asset now and put it on a 90-day review cycle.
+[LOW] payroll-share: Exposure not reviewed in over 180 days
+  Stale inventory entries hide new data and new reachability.
+  Fix: Review this asset now and put it on a 90-day review cycle.
+
+Note: declared-data audit only. Verify declarations against the live system before acting.

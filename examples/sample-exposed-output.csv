@@ -1,0 +1,6 @@
+severity,subject,finding_id,title,detail,fix,score,grade,verdict
+high,customer-portal-db,no-dlp-on-external-path,Sensitive data reachable externally with no DLP monitoring,Exfiltration to an attacker staging point has no tripwire on this path.,Put DLP/egress monitoring on this path and alert on large outbound transfers.,48.5,D,HIGH-LEAK-RISK
+high,customer-portal-db,sensitive-data-internet-facing,confidential data sits on an internet-facing asset,"This is prime double-extortion material: reachable, valuable, and publishable.","Move the data behind authentication and network controls, or remove it from this asset entirely.",48.5,D,HIGH-LEAK-RISK
+medium,customer-portal-db,long-retention,Sensitive data retained 1095 days,Long retention multiplies the records a single leak can publish.,Shorten retention to the legal/business minimum and purge the backlog.,48.5,D,HIGH-LEAK-RISK
+medium,partner-file-share,no-owner,No accountable owner,"Unowned exposure is never reviewed, patched or removed.",Assign a named owner responsible for this asset and its data.,48.5,D,HIGH-LEAK-RISK
+low,partner-file-share,stale-review,Exposure not reviewed in over 180 days,Stale inventory entries hide new data and new reachability.,Review this asset now and put it on a 90-day review cycle.,48.5,D,HIGH-LEAK-RISK

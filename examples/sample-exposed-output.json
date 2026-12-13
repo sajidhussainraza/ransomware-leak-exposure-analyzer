@@ -1,0 +1,69 @@
+{
+  "tool": "ransomware-leak-exposure-analyzer",
+  "version": "1.0.0",
+  "title": "Ransomware Leak Exposure Analyzer",
+  "organization": "Example Organisation (synthetic)",
+  "score": 48.5,
+  "grade": "D",
+  "verdict": "HIGH-LEAK-RISK",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "customer-portal-db",
+      "score": 40.6,
+      "label": "internet/confidential"
+    },
+    {
+      "id": "partner-file-share",
+      "score": 77.0,
+      "label": "partner/internal"
+    },
+    {
+      "id": "finance-backups",
+      "score": 63.2,
+      "label": "internal/regulated"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "subject": "customer-portal-db",
+      "id": "no-dlp-on-external-path",
+      "title": "Sensitive data reachable externally with no DLP monitoring",
+      "detail": "Exfiltration to an attacker staging point has no tripwire on this path.",
+      "fix": "Put DLP/egress monitoring on this path and alert on large outbound transfers."
+    },
+    {
+      "severity": "high",
+      "subject": "customer-portal-db",
+      "id": "sensitive-data-internet-facing",
+      "title": "confidential data sits on an internet-facing asset",
+      "detail": "This is prime double-extortion material: reachable, valuable, and publishable.",
+      "fix": "Move the data behind authentication and network controls, or remove it from this asset entirely."
+    },
+    {
+      "severity": "medium",
+      "subject": "customer-portal-db",
+      "id": "long-retention",
+      "title": "Sensitive data retained 1095 days",
+      "detail": "Long retention multiplies the records a single leak can publish.",
+      "fix": "Shorten retention to the legal/business minimum and purge the backlog."
+    },
+    {
+      "severity": "medium",
+      "subject": "partner-file-share",
+      "id": "no-owner",
+      "title": "No accountable owner",
+      "detail": "Unowned exposure is never reviewed, patched or removed.",
+      "fix": "Assign a named owner responsible for this asset and its data."
+    },
+    {
+      "severity": "low",
+      "subject": "partner-file-share",
+      "id": "stale-review",
+      "title": "Exposure not reviewed in over 180 days",
+      "detail": "Stale inventory entries hide new data and new reachability.",
+      "fix": "Review this asset now and put it on a 90-day review cycle."
+    }
+  ]
+}

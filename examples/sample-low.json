@@ -1,0 +1,29 @@
+{
+  "organization": "Example Organisation (synthetic)",
+  "assets": [
+    {
+      "id": "public-website",
+      "exposure": "internet",
+      "data_classification": "public",
+      "records": 0,
+      "encryption_at_rest": true,
+      "access_logging": true,
+      "dlp_monitored": true,
+      "retention_days": 365,
+      "owner": "web-team",
+      "last_reviewed_days_ago": 30
+    },
+    {
+      "id": "hr-archive",
+      "exposure": "internal",
+      "data_classification": "confidential",
+      "records": 400,
+      "encryption_at_rest": true,
+      "access_logging": true,
+      "dlp_monitored": true,
+      "retention_days": 730,
+      "owner": "hr",
+      "last_reviewed_days_ago": 60
+    }
+  ]
+}

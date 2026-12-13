@@ -1,0 +1,13 @@
+Ransomware Leak Exposure Analyzer
+=================================
+Organization: Example Organisation (synthetic)
+Score: 80.2/100  Grade: B  Verdict: GUARDED
+Items assessed: 2  Findings: 0
+
+Item scores:
+  - public-website: 97.6/100 (internet/public)
+  - hr-archive: 75.8/100 (internal/confidential)
+
+No findings. Declared posture passes every check in this tool.
+
+Note: declared-data audit only. Verify declarations against the live system before acting.

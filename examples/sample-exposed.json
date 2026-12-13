@@ -1,0 +1,41 @@
+{
+  "organization": "Example Organisation (synthetic)",
+  "assets": [
+    {
+      "id": "customer-portal-db",
+      "exposure": "internet",
+      "data_classification": "confidential",
+      "records": 50000,
+      "encryption_at_rest": true,
+      "access_logging": true,
+      "dlp_monitored": false,
+      "retention_days": 1095,
+      "owner": "product",
+      "last_reviewed_days_ago": 45
+    },
+    {
+      "id": "partner-file-share",
+      "exposure": "partner",
+      "data_classification": "internal",
+      "records": 2000,
+      "encryption_at_rest": false,
+      "access_logging": false,
+      "dlp_monitored": false,
+      "retention_days": null,
+      "owner": null,
+      "last_reviewed_days_ago": 400
+    },
+    {
+      "id": "finance-backups",
+      "exposure": "internal",
+      "data_classification": "regulated",
+      "records": 8000,
+      "encryption_at_rest": true,
+      "access_logging": true,
+      "dlp_monitored": true,
+      "retention_days": 730,
+      "owner": "finance",
+      "last_reviewed_days_ago": 90
+    }
+  ]
+}

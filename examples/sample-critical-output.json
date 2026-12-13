@@ -1,0 +1,128 @@
+{
+  "tool": "ransomware-leak-exposure-analyzer",
+  "version": "1.0.0",
+  "title": "Ransomware Leak Exposure Analyzer",
+  "organization": "Example Organisation (synthetic)",
+  "score": 7.6,
+  "grade": "F",
+  "verdict": "CRITICAL",
+  "item_count": 2,
+  "details": [
+    {
+      "id": "patient-records-export",
+      "score": 5.2,
+      "label": "internet/regulated"
+    },
+    {
+      "id": "payroll-share",
+      "score": 17.0,
+      "label": "partner/regulated"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "subject": "patient-records-export",
+      "id": "sensitive-data-internet-facing",
+      "title": "regulated data sits on an internet-facing asset",
+      "detail": "This is prime double-extortion material: reachable, valuable, and publishable.",
+      "fix": "Move the data behind authentication and network controls, or remove it from this asset entirely."
+    },
+    {
+      "severity": "high",
+      "subject": "patient-records-export",
+      "id": "no-access-logging",
+      "title": "No access logging on sensitive data",
+      "detail": "Bulk reads before encryption would be invisible, so a leak could not be scoped or disproved.",
+      "fix": "Log every read/export to a SIEM and alert on bulk access."
+    },
+    {
+      "severity": "high",
+      "subject": "patient-records-export",
+      "id": "no-dlp-on-external-path",
+      "title": "Sensitive data reachable externally with no DLP monitoring",
+      "detail": "Exfiltration to an attacker staging point has no tripwire on this path.",
+      "fix": "Put DLP/egress monitoring on this path and alert on large outbound transfers."
+    },
+    {
+      "severity": "high",
+      "subject": "patient-records-export",
+      "id": "unencrypted-sensitive-data",
+      "title": "regulated data is not encrypted at rest",
+      "detail": "Stolen storage or snapshots are immediately readable leak material.",
+      "fix": "Enable encryption at rest with keys held outside this asset."
+    },
+    {
+      "severity": "high",
+      "subject": "payroll-share",
+      "id": "no-access-logging",
+      "title": "No access logging on sensitive data",
+      "detail": "Bulk reads before encryption would be invisible, so a leak could not be scoped or disproved.",
+      "fix": "Log every read/export to a SIEM and alert on bulk access."
+    },
+    {
+      "severity": "high",
+      "subject": "payroll-share",
+      "id": "no-dlp-on-external-path",
+      "title": "Sensitive data reachable externally with no DLP monitoring",
+      "detail": "Exfiltration to an attacker staging point has no tripwire on this path.",
+      "fix": "Put DLP/egress monitoring on this path and alert on large outbound transfers."
+    },
+    {
+      "severity": "high",
+      "subject": "payroll-share",
+      "id": "unencrypted-sensitive-data",
+      "title": "regulated data is not encrypted at rest",
+      "detail": "Stolen storage or snapshots are immediately readable leak material.",
+      "fix": "Enable encryption at rest with keys held outside this asset."
+    },
+    {
+      "severity": "medium",
+      "subject": "patient-records-export",
+      "id": "no-owner",
+      "title": "No accountable owner",
+      "detail": "Unowned exposure is never reviewed, patched or removed.",
+      "fix": "Assign a named owner responsible for this asset and its data."
+    },
+    {
+      "severity": "medium",
+      "subject": "patient-records-export",
+      "id": "no-retention-limit",
+      "title": "No retention limit declared",
+      "detail": "Data kept forever is data available to leak forever.",
+      "fix": "Set a retention limit and delete or archive beyond it."
+    },
+    {
+      "severity": "medium",
+      "subject": "payroll-share",
+      "id": "long-retention",
+      "title": "Sensitive data retained 3650 days",
+      "detail": "Long retention multiplies the records a single leak can publish.",
+      "fix": "Shorten retention to the legal/business minimum and purge the backlog."
+    },
+    {
+      "severity": "medium",
+      "subject": "payroll-share",
+      "id": "no-owner",
+      "title": "No accountable owner",
+      "detail": "Unowned exposure is never reviewed, patched or removed.",
+      "fix": "Assign a named owner responsible for this asset and its data."
+    },
+    {
+      "severity": "low",
+      "subject": "patient-records-export",
+      "id": "stale-review",
+      "title": "Exposure not reviewed in over 180 days",
+      "detail": "Stale inventory entries hide new data and new reachability.",
+      "fix": "Review this asset now and put it on a 90-day review cycle."
+    },
+    {
+      "severity": "low",
+      "subject": "payroll-share",
+      "id": "stale-review",
+      "title": "Exposure not reviewed in over 180 days",
+      "detail": "Stale inventory entries hide new data and new reachability.",
+      "fix": "Review this asset now and put it on a 90-day review cycle."
+    }
+  ]
+}

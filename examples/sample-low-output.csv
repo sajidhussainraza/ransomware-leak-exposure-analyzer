@@ -1,0 +1,2 @@
+severity,subject,finding_id,title,detail,fix,score,grade,verdict
+pass,,,No findings,,,80.2,B,GUARDED

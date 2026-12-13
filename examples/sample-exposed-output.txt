@@ -1,0 +1,29 @@
+Ransomware Leak Exposure Analyzer
+=================================
+Organization: Example Organisation (synthetic)
+Score: 48.5/100  Grade: D  Verdict: HIGH-LEAK-RISK
+Items assessed: 3  Findings: 5
+
+Item scores:
+  - customer-portal-db: 40.6/100 (internet/confidential)
+  - partner-file-share: 77.0/100 (partner/internal)
+  - finance-backups: 63.2/100 (internal/regulated)
+
+Findings (most severe first):
+[HIGH] customer-portal-db: Sensitive data reachable externally with no DLP monitoring
+  Exfiltration to an attacker staging point has no tripwire on this path.
+  Fix: Put DLP/egress monitoring on this path and alert on large outbound transfers.
+[HIGH] customer-portal-db: confidential data sits on an internet-facing asset
+  This is prime double-extortion material: reachable, valuable, and publishable.
+  Fix: Move the data behind authentication and network controls, or remove it from this asset entirely.
+[MEDIUM] customer-portal-db: Sensitive data retained 1095 days
+  Long retention multiplies the records a single leak can publish.
+  Fix: Shorten retention to the legal/business minimum and purge the backlog.
+[MEDIUM] partner-file-share: No accountable owner
+  Unowned exposure is never reviewed, patched or removed.
+  Fix: Assign a named owner responsible for this asset and its data.
+[LOW] partner-file-share: Exposure not reviewed in over 180 days
+  Stale inventory entries hide new data and new reachability.
+  Fix: Review this asset now and put it on a 90-day review cycle.
+
+Note: declared-data audit only. Verify declarations against the live system before acting.
